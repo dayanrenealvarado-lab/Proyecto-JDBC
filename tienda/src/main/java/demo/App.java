@@ -10,9 +10,8 @@ public class App {
         // -----------------------------------------------------------------
         // PRUEBA 1: LEER (Listar todos los clientes)
         // -----------------------------------------------------------------
-        // System.out.println("Ejecutando Prueba: Listar Clientes...");
-        // crud.listarClientes();
-
+        System.out.println("Ejecutando Prueba: Listar Clientes...");
+        crud.listarClientes();
 
 
         // -----------------------------------------------------------------
@@ -22,14 +21,13 @@ public class App {
         // crud.insertarCliente("RODACOL", "6013459231", "rodacol@hotmail.com");
 
 
-
         // -----------------------------------------------------------------
         // PRUEBA 3: ACTUALIZAR (Modificar un cliente existente)
         // Nota: El número lleva una 'L' al final (ej: 2L) porque el ID es tipo long
         // -----------------------------------------------------------------
-        System.out.println("Ejecutando Prueba: Actualizar Cliente...");
-        crud.actualizarCliente(9019882909L, "RODACOL SAS Editado", "3218645679", "rodacolsas@gmail.com");
-
+        // 
+        // System.out.println("Ejecutando Prueba: Actualizar Cliente...");
+        // crud.actualizarCliente(9019882909L, "RODACOL SAS Editado", "3218645679", "rodacolsas@gmail.com");
 
 
         // -----------------------------------------------------------------
