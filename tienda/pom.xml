@@ -1,104 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!-- 
+  Bloque de definición del proyecto Maven. 
+  Configura el espacio de nombres (xmlns) y los esquemas de validación estructural.
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  
+  <!-- Define la versión del modelo de objetos del proyecto (POM) utilizada por Maven -->
   <modelVersion>4.0.0</modelVersion>
 
+  <!-- 
+    Coordenadas únicas del proyecto (GAV)
+    - groupId: Organización, paquete base o dominio invertido.
+    - artifactId: Nombre del paquete, módulo o archivo JAR/WAR resultante.
+    - version: Versión actual del desarrollo (SNAPSHOT indica que está en construcción).
+  -->
   <groupId>demo</groupId>
   <artifactId>tienda</artifactId>
   <version>1.0-SNAPSHOT</version>
 
+  <!-- Datos informativos y descriptivos del proyecto -->
   <name>tienda</name>
   <!-- FIXME change it to the project's website -->
   <url>http://www.example.com</url>
 
+
+  <!-- Propiedades globales del proyecto (Variables reutilizables) -->
   <properties>
+    <!-- Codificación estándar de los archivos de texto para evitar problemas con tildes o eñes -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Configuración para compilar y ejecutar el proyecto usando la versión de Java 25 -->
     <maven.compiler.source>25</maven.compiler.source>
     <maven.compiler.target>25</maven.compiler.target>
   </properties>
 
+  <!-- Sección donde se declaran las librerías externas que requiere la aplicación -->
   <dependencies>
+    <!-- Driver oficial de MySQL para permitir que JDBC conecte con la base de datos local -->
     <dependency>
       <groupId>com.mysql</groupId>
       <artifactId>mysql-connector-j</artifactId>
       <version>8.4.0</version>
     </dependency>
+    
+    <!-- Librería JUnit para realizar pruebas unitarias (Sustituye métodos Main de testeo) -->
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>4.13.2</version>
+      <!-- scope test indica que la librería solo se cargará al ejecutar pruebas, no en producción -->
       <scope>test</scope>
     </dependency>
   </dependencies>
 
+  <!-- Configuración del proceso de construcción, empaquetado y ciclo de vida -->
   <build>
+    <!-- Plugins activos integrados en el ciclo de ejecución actual del proyecto -->
     <plugins>
+      <!-- Plugin para ejecutar la aplicación de Java directamente desde la consola de Maven -->
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.1.0</version>
         <configuration>
+          <!-- Clase principal con el método 'public static void main' que arrancará la app -->
           <mainClass>demo.App</mainClass>
         </configuration>
         <executions>
           <execution>
+            <!-- Configuración específica para la integración con entornos de desarrollo como Eclipse (m2e) -->
             <?m2e execute onConfiguration?>
-            <phase>compile</phase>
+            <phase>compile</phase> <!-- Se activa de forma automática durante la fase de compilación -->
             <goals>
               <goal>java</goal>
             </goals>
           </execution>
         </executions>
       </plugin>
+      
+      <!-- Plugin encargado de traducir el código fuente (.java) a bytecode binario (.class) -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.11.0</version>
         <configuration>
+          <!-- Vincula la compilación a los valores de las variables declaradas arriba (Java 25) -->
           <source>${maven.compiler.source}</source>
           <target>${maven.compiler.target}</target>
           <encoding>${project.build.sourceEncoding}</encoding>
         </configuration>
       </plugin>
     </plugins>
-    <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
+    
+    <!-- 
+      Gestión de Versiones de Plugins estándar del ecosistema Maven.
+      Sirve para asegurar ("congelar") las versiones por defecto que usa Maven en sus fases básicas.
+    -->
+    <pluginManagement><!-- bloquear versiones de plugins para evitar usar los valores predeterminados de Maven (puede moverse al pom padre) -->
       <plugins>
-        <!-- clean lifecycle, see https://maven.apache.org/ref/current/maven-core/lifecycles.html#clean_Lifecycle -->
+        <!-- Limpia el directorio 'target/' borrando binarios antiguos antes de compilar de nuevo -->
         <plugin>
           <artifactId>maven-clean-plugin</artifactId>
           <version>3.1.0</version>
         </plugin>
-        <!-- default lifecycle, jar packaging: see https://maven.apache.org/ref/current/maven-core/default-bindings.html#Plugin_bindings_for_jar_packaging -->
+        <!-- Copia los archivos de recursos (como imágenes o archivos .properties) al directorio final -->
         <plugin>
           <artifactId>maven-resources-plugin</artifactId>
           <version>3.0.2</version>
         </plugin>
+        <!-- Plugin de compilación (Declarado aquí para fijar su versión global) -->
         <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
           <version>3.11.0</version>
         </plugin>
+        <!-- Ejecuta de forma automática todas las pruebas unitarias creadas con JUnit -->
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>2.22.1</version>
         </plugin>
+        <!-- Empaqueta las clases compiladas dentro de un archivo ejecutable comprimido .jar -->
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>
           <version>3.0.2</version>
         </plugin>
+        <!-- Instala el archivo .jar generado en tu repositorio local local (~/.m2) para reusarlo en la PC -->
         <plugin>
           <artifactId>maven-install-plugin</artifactId>
           <version>2.5.2</version>
         </plugin>
+        <!-- Sube el artefacto final a un repositorio remoto compartido (como Nexus o Maven Central) -->
         <plugin>
           <artifactId>maven-deploy-plugin</artifactId>
           <version>2.8.2</version>
         </plugin>
-        <!-- site lifecycle, see https://maven.apache.org/ref/current/maven-core/lifecycles.html#site_Lifecycle -->
+        <!-- Genera documentación en formato de sitio web estático para el proyecto -->
         <plugin>
           <artifactId>maven-site-plugin</artifactId>
           <version>3.7.1</version>
         </plugin>
+        <!-- Crea reportes técnicos detallados sobre las dependencias del proyecto -->
         <plugin>
           <artifactId>maven-project-info-reports-plugin</artifactId>
           <version>3.0.0</version>

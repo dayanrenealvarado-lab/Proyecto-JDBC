@@ -67,7 +67,6 @@ public class ClientesT {
             System.out.println("No se pudo abrir la conexión a la base de datos.");
             return;
         }
-
         try (
             PreparedStatement sentencia = conexion.prepareStatement(sql)
         ) {
@@ -101,7 +100,6 @@ public class ClientesT {
             System.out.println("No se pudo abrir la conexion a la base de datos.");
             return;
         }
-
         try (
             PreparedStatement sentencia = conexion.prepareStatement(sql)
         ) { 
@@ -136,7 +134,6 @@ public class ClientesT {
             System.out.println("No se pudo abrir la conexión a la base de datos.");
             return;
         }
-
         try (
             PreparedStatement sentencia = conexion.prepareStatement(sql)
         ) {

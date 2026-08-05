@@ -3,7 +3,6 @@ package demo;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-
 /**
  * La clase ConexionDB se encarga de gestionar y proporcionar las conexiones 
  * físicas hacia la base de datos MySQL.
@@ -24,7 +23,6 @@ public class ConexionDB {
     
     /** Contraseña del usuario de la base de datos (actualmente vacía para entorno de desarrollo). */
     private static final String PASSWORD = "";
-
     /**
      * Establece y devuelve una conexión activa con la base de datos configurada.
      * <p>
@@ -48,7 +46,6 @@ public class ConexionDB {
             System.out.println("Error: No se encontró el driver de MySQL");
             System.out.println("Detalle: " + e.getMessage());
             return null;
-
 
         } catch (SQLException e) {
             // Se ejecuta si el servidor está apagado, la base de datos no existe o el usuario/clave están mal

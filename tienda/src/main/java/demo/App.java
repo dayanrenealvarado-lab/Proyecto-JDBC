@@ -25,7 +25,6 @@ public class App {
         // PRUEBA 3: ACTUALIZAR (Modificar un cliente existente)
         // Nota: El número lleva una 'L' al final (ej: 2L) porque el ID es tipo long
         // -----------------------------------------------------------------
-        // 
         // System.out.println("Ejecutando Prueba: Actualizar Cliente...");
         // crud.actualizarCliente(9019882909L, "RODACOL SAS Editado", "3218645679", "rodacolsas@gmail.com");
 
